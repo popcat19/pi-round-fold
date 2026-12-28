@@ -1,0 +1,30 @@
+# Package Check
+#
+# Purpose: Verify formatting, lint, types and tests on a clean machine
+# Triggers: Push and pull request on main, manual dispatch
+# Dependencies: actions/checkout, actions/setup-node
+#
+# This workflow:
+# - Installs locked dependencies without lifecycle scripts
+# - Runs static checks before tests
+name: package-check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test

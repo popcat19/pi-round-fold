@@ -1,0 +1,36 @@
+{
+	"name": "pi-round-fold",
+	"version": "0.1.0",
+	"description": "Fold each finished Pi round into one Worked for line above the final reply",
+	"type": "module",
+	"license": "MIT",
+	"keywords": [
+		"pi-package",
+		"transcript",
+		"tui"
+	],
+	"repository": "github:PopCat19/pi-round-fold",
+	"pi": {
+		"extensions": [
+			"./src/index.ts"
+		]
+	},
+	"scripts": {
+		"check": "biome check . && tsc --noEmit",
+		"test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts"
+	},
+	"engines": {
+		"node": ">=22.19"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@earendil-works/pi-coding-agent": "1.11.0",
+		"@earendil-works/pi-tui": "1.11.0",
+		"@types/node": "22.19.19",
+		"typescript": "5.9.3"
+	}
+}
