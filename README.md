@@ -17,11 +17,11 @@ pi install git:github.com/PopCat19/pi-round-fold
 
 ## Controls
 
-| Action | Control |
-|---|---|
-| Open or fold the latest round | `Alt+W` or `/round-fold` |
-| Open or fold any round | Click its line in fullscreen mode |
-| Open or fold every round | `/round-fold expand` or `/round-fold collapse` |
+| Action                        | Control                                        |
+| ----------------------------- | ---------------------------------------------- |
+| Open or fold the latest round | `Alt+W` or `/round-fold`                       |
+| Open or fold any round        | Click its line in fullscreen mode              |
+| Open or fold every round      | `/round-fold expand` or `/round-fold collapse` |
 
 `Ctrl+O` still controls how much tool output an open round shows.
 
