@@ -17,7 +17,7 @@ import {
 	ToolExecutionComponent,
 	UserMessageComponent,
 } from "@earendil-works/pi-coding-agent";
-import type { Component } from "@earendil-works/pi-tui";
+import { type Component, Spacer } from "@earendil-works/pi-tui";
 import { describeWork, FoldStrip } from "./fold-strip.ts";
 import { extractReply, type Reply } from "./reply.ts";
 import { type Item, planRounds, type Round } from "./rounds.ts";
@@ -36,6 +36,8 @@ interface AssistantFields {
 	messageId?: AssistantArgs[6];
 	timestamp?: AssistantArgs[7];
 }
+
+const SUMMARY_GAP = new Spacer(1);
 
 const fieldsOf = (component: Component) => component as unknown as AssistantFields;
 const failed = (component: Component) =>
@@ -181,7 +183,14 @@ export class TranscriptFold {
 		if (open) return [strip, ...body];
 
 		const pinned = body.filter((_, index) => items[round.start + index]?.kind === "pinned");
-		return [strip, ...pinned, ...(reply ? [this.replyView(last, lastMessage, reply)] : [])];
+		const isSummary = (child: Component) => child instanceof CompactionSummaryMessageComponent;
+		return [
+			strip,
+			...pinned.filter((child) => !isSummary(child)),
+			...(reply ? [this.replyView(last, lastMessage, reply)] : []),
+			// Pi redraws a summary at the start of the kept messages, which can be mid-round.
+			...pinned.filter(isSummary).flatMap((summary) => [SUMMARY_GAP, summary]),
+		];
 	}
 
 	private stripFor(key: number): FoldStrip {

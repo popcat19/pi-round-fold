@@ -33,6 +33,19 @@ pi install git:github.com/PopCat19/pi-round-fold
 - A prompt sent while the agent works stays visible and gets its own line.
 - Work started by an extension message, such as a finished subagent, is its own round.
 
+## After compaction
+
+Pi removes earlier messages from the chat when it compacts. This extension rebuilds them
+from the session file and shows them as folded rounds above the kept messages, including
+after a resume or `/reload`. The model still sees only the summary and the kept messages.
+
+Rebuilding runs once per compaction and once when a compacted session opens. A session with
+2,000 removed entries took 1.4 seconds.
+
+Cards that extensions add with `appendEntry` are not rebuilt. After a resume, old results
+from extension tools use Pi's plain layout until that tool appears in the kept messages or
+runs again before the next rebuild.
+
 ## Replies stuck in reasoning
 
 Some models end a round without leaving their reasoning block. The reasoning is then

@@ -8,6 +8,7 @@
 
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { TUI } from "@earendil-works/pi-tui";
+import { Archive } from "./archive.ts";
 import { mountProjection } from "./document-slot.ts";
 import { StepTiming } from "./timing.ts";
 import { TranscriptFold } from "./transcript-fold.ts";
@@ -45,10 +46,22 @@ export default function roundFold(pi: ExtensionAPI): void {
 			paint: (text) => ctx.ui.theme.fg("muted", text),
 			requestRender: () => tui?.requestRender(),
 		});
+		const archive =
+			tui &&
+			new Archive({
+				getLeafId: () => ctx.sessionManager.getLeafId(),
+				getBranch: () => ctx.sessionManager.getBranch(),
+				getToolsExpanded: () => ctx.ui.getToolsExpanded(),
+				cwd: ctx.cwd,
+				tui,
+			});
 		restore = mountProjection(
 			tui,
-			(children) => view.project(children),
-			() => view.invalidate(),
+			(children) => view.project([...(archive?.before(children) ?? []), ...children]),
+			() => {
+				archive?.invalidate();
+				view.invalidate();
+			},
 		);
 		if (!restore) {
 			ctx.ui.notify("round-fold: unsupported Pi layout, rounds stay unfolded", "warning");

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
 	AssistantMessageComponent,
+	CompactionSummaryMessageComponent,
 	initTheme,
 	ToolExecutionComponent,
 	UserMessageComponent,
@@ -127,6 +128,19 @@ test("shows a reply that never left reasoning", () => {
 	chat.addChild(new UserMessageComponent("the prompt"));
 	chat.addChild(assistant(2_000, [thinking("the answer is 4")]));
 	assert.match(screen(), /▸ Thought for 1m 4s · reply recovered from reasoning[\s\S]*answer is 4/);
+});
+
+test("places a summary that splits a round below the reply", () => {
+	const { chat, screen } = setup();
+	addRound(chat);
+	const summary = {
+		role: "compactionSummary",
+		summary: "s",
+		tokensBefore: 9,
+		timestamp: 1,
+	} as const;
+	chat.children.splice(2, 0, new CompactionSummaryMessageComponent(summary));
+	assert.match(screen(), /▸ Worked[\s\S]*the reply[\s\S]*\[compaction\]/);
 });
 
 test("adds no strip to a reply without work", () => {

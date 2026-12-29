@@ -1,6 +1,6 @@
 {
 	"name": "pi-round-fold",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Fold each finished Pi round into one Worked for line above the final reply",
 	"type": "module",
 	"license": "MIT",
