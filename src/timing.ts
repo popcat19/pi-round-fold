@@ -4,7 +4,7 @@
 //
 // This module:
 // - Maps assistant message timestamps to the end of their tool calls
-// - Formats elapsed time
+// - Formats elapsed and clock time
 
 export interface SessionSource {
 	getLeafId(): string | null;
@@ -45,6 +45,15 @@ export class StepTiming {
 			if (step !== undefined && Number.isFinite(end)) this.ends.set(step, end);
 		}
 	}
+}
+
+export function formatClock(time: number, now = Date.now()): string {
+	const date = new Date(time);
+	const clock = [date.getHours(), date.getMinutes()]
+		.map((part) => String(part).padStart(2, "0"))
+		.join(":");
+	if (date.toDateString() === new Date(now).toDateString()) return clock;
+	return `${date.toLocaleDateString("en-US", { month: "short", day: "numeric" })} ${clock}`;
 }
 
 export function formatElapsed(milliseconds: number): string {

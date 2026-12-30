@@ -6,7 +6,7 @@ the final reply, like threads in T3 Code.
 ```text
  fix the failing test
 
- ▸ Worked for 3m 12s · 14 tools · 1 failed
+ ▸ Worked for 3m 12s · 14 tools · 1 failed · 14:32
 
  The test compared local time with UTC. It passes now.
 ```
@@ -32,6 +32,9 @@ pi install git:github.com/PopCat19/pi-round-fold
 - A failed or aborted round stays open until a later round finishes.
 - A prompt sent while the agent works stays visible and gets its own line.
 - Work started by an extension message, such as a finished subagent, is its own round.
+
+The line ends with the local time the round finished. Rounds from another day also show
+the date, such as `Dec 29 14:32`.
 
 ## After compaction
 

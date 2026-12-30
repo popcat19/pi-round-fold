@@ -13,7 +13,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { Container, stripTerminalSequences, type TUI } from "@earendil-works/pi-tui";
 import { mountProjection } from "../src/document-slot.ts";
-import { formatElapsed, StepTiming } from "../src/timing.ts";
+import { formatClock, formatElapsed, StepTiming } from "../src/timing.ts";
 import { TranscriptFold } from "../src/transcript-fold.ts";
 
 initTheme("dark");
@@ -84,7 +84,10 @@ test("folds a finished round to prompt, strip and reply", () => {
 	const { chat, screen } = setup();
 	addRound(chat);
 	const output = screen();
-	assert.match(output, /the prompt[\s\S]*▸ Worked for 1m 5s · 1 tool · 1 failed[\s\S]*the reply/);
+	assert.match(
+		output,
+		/the prompt[\s\S]*▸ Worked for 1m 5s · 1 tool · 1 failed · \w+ \d+ \d\d:\d\d\s[\s\S]*the reply/,
+	);
 	assert.doesNotMatch(output, /commentary|tool output|final thoughts/);
 });
 
@@ -167,6 +170,13 @@ test("declines an unknown layout", () => {
 		() => {},
 	);
 	assert.equal(mounted, undefined);
+});
+
+test("formats the finish time, with a date for other days", () => {
+	const time = new Date(2026, 11, 29, 9, 5).getTime();
+	const nextDay = new Date(2026, 11, 30, 0, 1).getTime();
+	assert.equal(formatClock(time, time), "09:05");
+	assert.equal(formatClock(time, nextDay), "Dec 29 09:05");
 });
 
 test("formats elapsed time", () => {

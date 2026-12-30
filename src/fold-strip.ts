@@ -3,15 +3,16 @@
 // Purpose: Renders the one-line summary that stands in for folded work
 //
 // This module:
-// - Describes elapsed time, tool calls and unusual outcomes
+// - Describes elapsed time, tool calls, unusual outcomes and finish time
 // - Toggles its round on click
 
 import type { Component, TuiMouseEvent } from "@earendil-works/pi-tui";
 import { truncateToWidth } from "@earendil-works/pi-tui";
-import { formatElapsed } from "./timing.ts";
+import { formatClock, formatElapsed } from "./timing.ts";
 
 export interface WorkSummary {
 	elapsed: number | undefined;
+	finishedAt: number | undefined;
 	tools: number;
 	failed: number;
 	messages: number;
@@ -32,6 +33,7 @@ export function describeWork(work: WorkSummary): string {
 	if (work.failed > 0) parts.push(`${work.failed} failed`);
 	if (work.messages > 0) parts.push(count(work.messages, "message"));
 	if (work.recovered) parts.push("reply recovered from reasoning");
+	if (work.finishedAt !== undefined) parts.push(formatClock(work.finishedAt));
 	return parts.join(" · ");
 }
 

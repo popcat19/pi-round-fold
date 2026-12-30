@@ -173,6 +173,7 @@ export class TranscriptFold {
 		const strip = this.stripFor(key);
 		const summary = describeWork({
 			elapsed: end === undefined ? undefined : end - key,
+			finishedAt: end,
 			tools: tools.length,
 			failed: tools.filter(failed).length,
 			messages,
